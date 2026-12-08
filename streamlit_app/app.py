@@ -1,7 +1,7 @@
 """Demo UI (Streamlit): UAS Praktikum ML 2026, Bagian II (CNN).
 
 Menjalankan:
-    pip install -r requirements_streamlit.txt
+    pip install -r requirements.txt
     streamlit run app.py
 
 Artefak (dihasilkan sel "Ekspor Artefak Model" di notebook):
