@@ -74,12 +74,12 @@ except Exception as exc:
 
 # Report fallback: Tabel 4.2, laporan UAS (141 data uji).
 REPORT = [
-    ("1 (Baseline)",26,563,.9929,1,.9737,.9867,1,26.5,.526),
-    ("2 (PCA)",18,563,.9716,1,.8947,.9444,.9985,20.9,1.230),
-    ("3 (SMOTE-ENN)",26,746,.9645,.9231,.9474,.9351,.9946,21,.523),
-    ("4 (ROS)",26,824,1,1,1,1,1,16.8,.541),
-    ("5 (PCA + SMOTE-ENN)",18,739,.9645,.9024,.9737,.9367,.9946,20.6,.547),
-    ("6 (PCA + ROS)",18,824,.9858,1,.9474,.9730,.9992,21,.520),
+    ("1 (Baseline)",26,563,.9929,1,.9737,.9867,1,15.1,.169),
+    ("2 (PCA)",18,563,.9787,1,.9211,.9589,.9990,15.3,.175),
+    ("3 (SMOTE-ENN)",26,746,.9645,.9231,.9474,.9351,.9939,22.9,.173),
+    ("4 (ROS)",26,824,1,1,1,1,1,25.9,.176),
+    ("5 (PCA + SMOTE-ENN)",18,739,.9574,.8810,.9737,.9250,.9936,10.6,.172),
+    ("6 (PCA + ROS)",18,824,.9858,1,.9474,.9730,.9995,18.6,.171),
 ]
 REPORT_COLS = ["Skenario","Fitur","Data Train","Akurasi","Presisi","Recall","F1","AUC","Waktu Training (s)","Waktu Testing (s)"]
 if not ready:
@@ -91,7 +91,7 @@ if not ready:
     except Exception:
         pass
 best_params = info.get("best_params", {})
-# Angka dari laporan (eksekusi Google Colab, T4 GPU) dipakai sebagai sumber utama
+# Angka dari eksekusi terakhir notebook dipakai sebagai sumber utama
 # agar tampilan konsisten dengan Tabel 4.2 pada laporan yang dikumpulkan.
 df_res = pd.DataFrame(REPORT, columns=REPORT_COLS)
 report_mode = True
@@ -286,7 +286,7 @@ if page == "Demo skrining":
 if page == "Hasil eksperimen":
     st.markdown('<div class="section-kicker">Hasil eksperimen</div>', unsafe_allow_html=True)
     st.subheader("Perbandingan 6 skenario eksperimen")
-    st.caption("Sumber: Tabel 4.2 laporan UAS — eksekusi Google Colab (T4 GPU), 141 data uji.")
+    st.caption("Sumber: Tabel 4.2 laporan UAS — eksekusi notebook, 141 data uji.")
 
     st.dataframe(df_res, use_container_width=True, hide_index=True)
 
@@ -302,7 +302,7 @@ if page == "Hasil eksperimen":
         """
 #### Temuan utama
 1. Ekstraksi fitur (PCA): 26 fitur lalu 18 komponen (95% varians). Akurasi sedikit turun
-   (0.9929 lalu 0.9716) karena PCA menghapus sebagian struktur lokal antar-item AQ-10 yang justru
+   (0.9929 lalu 0.9787) karena PCA menghapus sebagian struktur lokal antar-item AQ-10 yang justru
    informatif bagi Conv1D.
 2. Data tidak seimbang: ROS menaikkan *recall* dibanding baseline; SMOTE-ENN tidak selalu menaikkan recall, dan presisi bisa turun karena sampel sintetis menambah derau. ROS (duplikasi)
    memberi hasil paling stabil di data ini.
