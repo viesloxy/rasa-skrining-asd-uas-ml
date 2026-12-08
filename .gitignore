@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Sementara
+*.tmp
+*.log
+
+# Arsip lokal (tidak diperlukan untuk menjalankan proyek)
+docs/rasa_design_source/
+notebook/backup_original.ipynb
