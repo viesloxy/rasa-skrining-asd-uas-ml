@@ -86,8 +86,13 @@ Hasil eksperimen, dan Manfaat & etika.
 1. Fork/gunakan repo ini, lalu buka <https://share.streamlit.io> → **New app**.
 2. Isi: repository `viesloxy/rasa-skrining-asd-uas-ml`, branch `main`,
    **Main file path** `streamlit_app/app.py`.
-3. Di **Advanced settings** pilih Python **3.11** (TensorFlow 2.21 belum mendukung 3.13).
+3. Di **Advanced settings** pilih Python **3.12**. (Python 3.14 juga bisa: `tensorflow>=2.16,<2.23`
+   akan memakai TensorFlow 2.22 yang punya wheel untuk 3.14.)
 4. Deploy. Build pertama ±5–8 menit karena memasang TensorFlow.
+
+> Catatan: versi Python tidak bisa diubah setelah app dibuat. Jika sudah terlanjur deploy dengan
+> Python 3.14 lalu gagal, cukup **Delete** app lalu deploy ulang dengan Python 3.12 — atau biarkan
+> default karena `requirements.txt` sudah mendukung TensorFlow 2.22 untuk 3.14.
 
 Tidak perlu secret/env var: model, scaler, dan daftar fitur sudah ada di `streamlit_app/model_artifacts/`.
 
